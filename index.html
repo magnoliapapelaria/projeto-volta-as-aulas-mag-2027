@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Lista Escolar 2027 | Guia de Operação | Magnólia Papelaria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rosa:#E0507E;--rosa-fundo:#FCEAF0;--rosa-borda:#F5C6D6;
+  --verde:#1E4B3A;--verde-fundo:#E2EDE7;
+  --tinta:#17161A;--cinza:#6E6A73;--cinza-claro:#A5A1AA;
+  --papel:#FFFFFF;--linha:#E8E5EA;--creme:#FAF8F6;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--papel);color:var(--tinta);line-height:1.5;overflow:hidden}
+
+#deck{position:fixed;inset:0;display:flex;transition:transform .45s cubic-bezier(.4,0,.2,1);will-change:transform}
+.slide{min-width:100vw;width:100vw;height:100dvh;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;display:flex;align-items:center;justify-content:center;padding:76px 26px 96px}
+.inner{width:100%;max-width:1020px}
+.slide.creme{background:var(--creme)}
+.slide.verde{background:var(--verde);color:#fff}
+.slide.verde .eyebrow{color:#8FBAA6}
+.slide.verde .sub{color:#9FC5B3}
+
+.eyebrow{font-family:'DM Mono',monospace;font-size:11.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--rosa);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:20px;height:1px;background:currentColor;opacity:.5}
+h1{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(40px,7vw,76px);line-height:1;letter-spacing:-.025em}
+h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(30px,4.6vw,50px);line-height:1.06;letter-spacing:-.018em;margin-bottom:36px}
+h2.sem-gap{margin-bottom:20px}
+.sub{font-size:15px;color:var(--cinza-claro);margin-top:-12px;margin-bottom:32px;font-family:'DM Mono',monospace;letter-spacing:.02em}
+.rosa{color:var(--rosa)}
+
+.capa{display:grid;grid-template-columns:1fr .8fr;gap:56px;align-items:center}
+.selo{display:inline-block;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--verde);background:var(--verde-fundo);padding:7px 13px;border-radius:4px;margin-bottom:26px}
+.capa-sub{font-size:17px;color:var(--cinza);margin-top:20px;max-width:400px;line-height:1.55}
+.capa-meta{margin-top:32px;padding-top:18px;border-top:1px solid var(--linha);font-family:'DM Mono',monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--cinza-claro)}
+.lista{background:var(--papel);border:1px solid var(--linha);border-radius:10px;box-shadow:0 18px 44px -22px rgba(23,22,26,.22);padding:26px;position:relative}
+.lista::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--rosa);border-radius:10px 0 0 10px}
+.lista-t{font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--cinza-claro);padding-bottom:12px;margin-bottom:12px;border-bottom:1px dashed var(--linha)}
+.li{display:flex;gap:11px;align-items:center;padding:7px 0;font-size:14.5px}
+.bx{flex-shrink:0;width:15px;height:15px;border:1.5px solid var(--rosa);background:var(--rosa);border-radius:3px;position:relative}
+.bx::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 1.5px 1.5px 0;transform:rotate(42deg)}
+.li-div{margin:12px 0 8px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--rosa);display:flex;align-items:center;gap:10px}
+.li-div::after{content:"";flex:1;height:1px;background:var(--rosa-borda)}
+
+.top{display:grid;gap:0}
+.top li{list-style:none;display:flex;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--linha);font-family:'Fraunces',serif;font-size:clamp(17px,2.1vw,21px);font-weight:600;line-height:1.25;letter-spacing:-.01em}
+.top li:last-child{border-bottom:none}
+.top li::before{content:"";flex-shrink:0;width:7px;height:7px;border-radius:2px;background:var(--rosa);transform:translateY(-3px)}
+.top.neg li::before{background:var(--cinza-claro)}
+.top.neg li{color:var(--cinza);font-weight:400}
+.verde .top li{border-bottom-color:rgba(255,255,255,.14)}
+.verde .top li::before{background:#8FBAA6}
+
+/* perguntas SPIN */
+.perg{display:grid;gap:0;margin-top:4px}
+.perg li{list-style:none;font-size:14.5px;color:var(--cinza);padding:9px 0;border-bottom:1px solid var(--linha);line-height:1.45}
+.perg li:last-child{border-bottom:none}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.col{background:var(--papel);border:1px solid var(--linha);border-radius:12px;padding:24px 26px}
+.col.destaque{background:var(--rosa-fundo);border-color:var(--rosa-borda)}
+.verde .col{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16)}
+.verde .col.claro{background:#fff;border-color:#fff;color:var(--tinta)}
+.verde .col.claro .rot{color:var(--rosa)}
+.rot{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--rosa);margin-bottom:14px}
+.verde .rot{color:#8FBAA6}
+
+/* dualidade */
+.dual{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center}
+.lado{border-radius:14px;padding:52px 30px;text-align:center;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07)}
+.lado.certo{background:#fff;border-color:#fff;color:var(--tinta)}
+.lado .t{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(24px,3.4vw,36px);line-height:1.1;letter-spacing:-.02em}
+.lado .r{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8FBAA6;margin-bottom:14px}
+.lado.certo .r{color:var(--rosa)}
+.versus{font-family:'DM Mono',monospace;font-size:14px;letter-spacing:.12em;color:#8FBAA6;text-transform:uppercase}
+
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.chips.c2{grid-template-columns:repeat(2,1fr)}
+.chip{border:1px solid var(--linha);border-radius:10px;padding:22px;background:var(--papel);transition:transform .22s ease,border-color .22s ease}
+.chip:hover{transform:translateY(-3px);border-color:var(--rosa-borda)}
+.chip .n{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--rosa);display:block;margin-bottom:12px;line-height:1.4}
+.chip h3{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(17px,2vw,20px);line-height:1.22;letter-spacing:-.01em}
+.chip .leg{font-size:13px;color:var(--cinza);margin-top:7px;line-height:1.45}
+.chip.rosa-bg{background:var(--rosa-fundo);border-color:var(--rosa-borda)}
+.chip.alto{padding:24px}
+.chip .letra{font-family:'Fraunces',serif;font-weight:700;font-size:34px;line-height:1;color:var(--rosa);letter-spacing:-.03em}
+.chip .letra small{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cinza-claro);margin-left:10px;vertical-align:middle}
+
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.passo{border:1px solid var(--linha);border-radius:10px;padding:20px;background:var(--papel)}
+.passo .top-l{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.passo .n{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;color:var(--rosa)}
+.tag{font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:20px;font-weight:700}
+.tag-vc{background:var(--rosa-fundo);color:var(--rosa)}
+.tag-nos{background:var(--verde-fundo);color:var(--verde)}
+.passo h3{font-family:'Fraunces',serif;font-weight:600;font-size:19px;line-height:1.22}
+
+.prazo{margin-top:22px;display:inline-flex;align-items:center;gap:14px;background:var(--rosa-fundo);border:1px solid var(--rosa-borda);border-radius:8px;padding:12px 18px}
+.prazo .k{font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--rosa)}
+.prazo .v{font-family:'Fraunces',serif;font-weight:600;font-size:17px}
+
+/* celular */
+.cat{display:grid;grid-template-columns:270px 1fr;gap:36px;align-items:center}
+.fone{width:250px;border:9px solid #17161A;border-radius:34px;background:#fff;padding:0;overflow:hidden;box-shadow:0 22px 50px -24px rgba(23,22,26,.45);position:relative}
+.fone::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:66px;height:5px;background:#17161A;border-radius:6px;z-index:2}
+.fone-top{background:var(--rosa);color:#fff;padding:26px 16px 14px;text-align:center}
+.fone-top .m{font-family:'Fraunces',serif;font-weight:700;font-size:15px}
+.fone-top .s{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;opacity:.85;margin-top:3px}
+.fone-body{padding:12px 14px 14px}
+.fi{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #F1EFF3;font-size:11.5px;color:var(--tinta)}
+.fi:last-of-type{border-bottom:none}
+.fbx{width:13px;height:13px;border-radius:3px;border:1.5px solid var(--rosa-borda);flex-shrink:0}
+.fi.ok .fbx{background:var(--rosa);border-color:var(--rosa);position:relative}
+.fi.ok .fbx::after{content:"";position:absolute;left:3.5px;top:.5px;width:3.5px;height:7px;border:solid #fff;border-width:0 1.5px 1.5px 0;transform:rotate(42deg)}
+.fi .pr{margin-left:auto;font-family:'DM Mono',monospace;font-size:10.5px;color:var(--cinza-claro)}
+.fcta{margin-top:12px;background:var(--verde);color:#fff;text-align:center;border-radius:8px;padding:10px;font-size:12px;font-weight:700}
+
+.conta{border:1px solid var(--linha);border-radius:12px;overflow:hidden;background:var(--papel)}
+.conta-l{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:15px 22px;border-bottom:1px solid var(--linha);font-size:15.5px;color:var(--cinza)}
+.conta-l:nth-child(odd){background:var(--creme)}
+.conta-l b{color:var(--tinta);font-family:'DM Mono',monospace;font-size:15px;font-weight:500;white-space:nowrap}
+.conta-tot{padding:22px;background:var(--rosa-fundo);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.conta-tot span{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--rosa)}
+.conta-tot b{font-family:'Fraunces',serif;font-size:clamp(30px,4.6vw,44px);font-weight:700;color:var(--rosa);letter-spacing:-.02em;line-height:1}
+
+.balao{background:var(--rosa-fundo);border:1px solid var(--rosa-borda);border-radius:14px 14px 14px 4px;padding:16px 18px;font-size:14.5px;line-height:1.6}
+.balao p+p{margin-top:10px}
+.creme .balao{background:var(--creme);border-color:var(--linha)}
+
+.tml{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.tl{padding-right:18px}
+.tl-m{font-family:'DM Mono',monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--rosa);margin-bottom:14px}
+.tl-b{height:3px;background:var(--rosa-borda);border-radius:2px;margin-bottom:18px;position:relative}
+.tl.on .tl-b{background:var(--rosa)}
+.tl.on .tl-b::after{content:"";position:absolute;left:0;top:-4px;width:11px;height:11px;border-radius:50%;background:var(--rosa);border:2.5px solid var(--verde);box-shadow:0 0 0 1.5px var(--rosa)}
+.tl h3{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(20px,2.6vw,26px);line-height:1.15;letter-spacing:-.015em}
+.tl.on h3{color:#8FBAA6}
+
+.min{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.min div{border:1px solid var(--linha);border-radius:9px;padding:16px 14px;background:var(--papel)}
+.min .t{font-family:'DM Mono',monospace;font-size:11px;color:var(--rosa);letter-spacing:.1em;margin-bottom:8px}
+.min .a{font-family:'Fraunces',serif;font-weight:600;font-size:17px;line-height:1.2}
+
+#barra{position:fixed;top:0;left:0;height:3px;background:var(--rosa);width:0;z-index:60;transition:width .45s ease}
+#nav{position:fixed;bottom:0;left:0;right:0;height:64px;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-top:1px solid var(--linha)}
+#marca{font-family:'Fraunces',serif;font-weight:600;font-size:15px}
+#marca span{color:var(--rosa)}
+.nav-d{display:flex;align-items:center;gap:14px}
+#cont{font-family:'DM Mono',monospace;font-size:12px;color:var(--cinza);letter-spacing:.06em}
+.btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--linha);background:var(--papel);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s ease;color:var(--tinta)}
+.btn:hover:not(:disabled){background:var(--rosa);border-color:var(--rosa);color:#fff}
+.btn:disabled{opacity:.28;cursor:default}
+.btn:focus-visible{outline:2px solid var(--rosa);outline-offset:2px}
+.btn svg{width:16px;height:16px}
+#pts{display:flex;gap:5px;align-items:center}
+.pt{width:6px;height:6px;border-radius:50%;background:var(--linha);border:none;padding:0;cursor:pointer;transition:all .22s ease}
+.pt.on{background:var(--rosa);width:20px;border-radius:3px}
+.pt:focus-visible{outline:2px solid var(--rosa);outline-offset:2px}
+
+@media (max-width:900px){
+  .capa{grid-template-columns:1fr;gap:32px}
+  .chips,.passos{grid-template-columns:repeat(2,1fr)}
+  .tml{grid-template-columns:repeat(2,1fr);gap:26px 0}
+  .min{grid-template-columns:1fr;gap:12px}
+  .cat{grid-template-columns:1fr;justify-items:center;gap:26px}
+}
+@media (max-width:620px){
+  .slide{padding:58px 20px 86px;align-items:flex-start}
+  .cols,.chips,.chips.c2,.passos,.tml{grid-template-columns:1fr}
+  .dual{grid-template-columns:1fr;gap:12px}
+  .lado{padding:34px 22px}
+  h1{font-size:clamp(34px,10vw,46px)}
+  .conta-l{flex-direction:column;gap:4px}
+  #pts{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<div id="barra"></div>
+<div id="deck">
+
+  <!-- 01 CAPA -->
+  <section class="slide creme">
+    <div class="inner">
+      <div class="capa">
+        <div>
+          <div class="selo">Treinamento de rede · Agosto 2026</div>
+          <h1>Lista<br>Escolar<br><span class="rosa">2027.</span></h1>
+          <p class="capa-sub">Guia de operação: como prospectar escolas, fechar a parceria e vender o kit.</p>
+          <div class="capa-meta">Franqueados · Magnólia Papelaria</div>
+        </div>
+        <div class="lista">
+          <div class="lista-t">Lista de material · 2027</div>
+          <div class="li"><span class="bx"></span>Tesoura, régua, apontador</div>
+          <div class="li"><span class="bx"></span>Compasso, borracha, cola</div>
+          <div class="li"><span class="bx"></span>Lápis de cor, canetinha</div>
+          <div class="li-div">e ainda</div>
+          <div class="li"><span class="bx"></span>O caderno que ela escolheu</div>
+          <div class="li"><span class="bx"></span>O kit de canetas que ela pediu</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 O QUE MUDA -->
+  <section class="slide">
+    <div class="inner">
+      <p class="eyebrow">01 · Modelo</p>
+      <h2>O que muda na operação.</h2>
+      <div class="cols">
+        <div class="col">
+          <div class="rot" style="color:var(--cinza-claro)">Até 2026</div>
+          <ul class="top neg">
+            <li>Venda por impulso</li>
+            <li>Depende do fluxo do shopping</li>
+            <li>Foco em produtos de desejo</li>
+            <li>Sem participação na lista</li>
+          </ul>
+        </div>
+        <div class="col destaque">
+          <div class="rot">A partir de 2027</div>
+          <ul class="top">
+            <li>Venda por indicação da escola</li>
+            <li>Cliente já vem decidido</li>
+            <li>Lista básica + produto de desejo</li>
+            <li>Papelaria homologada</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 POTENCIAL -->
+  <section class="slide">
+    <div class="inner">
+      <p class="eyebrow">02 · Números</p>
+      <h2 class="sem-gap">Potencial por unidade.</h2>
+      <p class="sub">Simulação com 4 escolas</p>
+      <div class="conta">
+        <div class="conta-l"><span>4 escolas · 250 alunos cada</span><b>1.000 famílias</b></div>
+        <div class="conta-l"><span>Conversão de 10%</span><b>100 kits</b></div>
+        <div class="conta-l"><span>Ticket do kit básico · R$ 250</span><b>R$ 25.000</b></div>
+        <div class="conta-l"><span>35% levam também um item Magnólia · R$ 120</span><b>+ R$ 4.200</b></div>
+        <div class="conta-tot"><span>Venda nova em janeiro</span><b>R$ 29.200</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 PASSO A PASSO -->
+  <section class="slide">
+    <div class="inner">
+      <p class="eyebrow">03 · Fluxo</p>
+      <h2>Passo a passo.</h2>
+      <div class="passos">
+        <div class="passo"><div class="top-l"><span class="n">01</span><span class="tag tag-vc">Você</span></div><h3>Fecha a parceria</h3></div>
+        <div class="passo"><div class="top-l"><span class="n">02</span><span class="tag tag-vc">Você</span></div><h3>Coleta a lista oficial</h3></div>
+        <div class="passo"><div class="top-l"><span class="n">03</span><span class="tag tag-nos">Franqueadora</span></div><h3>Homologa o fornecedor</h3></div>
+        <div class="passo"><div class="top-l"><span class="n">04</span><span class="tag tag-nos">Franqueadora</span></div><h3>Libera pra sua compra</h3></div>
+        <div class="passo"><div class="top-l"><span class="n">05</span><span class="tag tag-nos">Franqueadora</span></div><h3>Entrega o catálogo virtual</h3></div>
+        <div class="passo"><div class="top-l"><span class="n">06</span><span class="tag tag-vc">Você</span></div><h3>Vende e entrega</h3></div>
+      </div>
+      <div class="prazo"><span class="k">Prazo de envio da lista</span><span class="v">30 de setembro</span></div>
+    </div>
+  </section>
+
+  <!-- 06 CATÁLOGO VIRTUAL -->
+  <section class="slide creme">
+    <div class="inner">
+      <p class="eyebrow">04 · Ferramenta</p>
+      <h2>Catálogo virtual da unidade.</h2>
+      <div class="cat">
+        <div class="fone">
+          <div class="fone-top">
+            <div class="m">Magnólia</div>
+            <div class="s">Colégio Vértice · 4º ano</div>
+          </div>
+          <div class="fone-body">
+            <div class="fi ok"><span class="fbx"></span>Tesoura sem ponta<span class="pr">1x</span></div>
+            <div class="fi ok"><span class="fbx"></span>Régua 30 cm<span class="pr">1x</span></div>
+            <div class="fi ok"><span class="fbx"></span>Lápis de cor 24 cores<span class="pr">1x</span></div>
+            <div class="fi"><span class="fbx"></span>Cola bastão<span class="pr">2x</span></div>
+            <div class="fi ok"><span class="fbx"></span>Caderno de disco<span class="pr">1x</span></div>
+            <div class="fi"><span class="fbx"></span>Kit canetas Magnólia<span class="pr">1x</span></div>
+            <div class="fcta">Enviar pedido</div>
+          </div>
+        </div>
+        <div>
+          <div class="col destaque" style="margin-bottom:16px">
+            <div class="rot">Pra família</div>
+            <ul class="top">
+              <li>Compra tudo pelo celular</li>
+              <li>Kit montado e conferido</li>
+              <li>Etiquetado com o nome do aluno</li>
+            </ul>
+          </div>
+          <div class="col">
+            <div class="rot">Pra você</div>
+            <ul class="top">
+              <li>Pedido antecipado</li>
+              <li>Cliente cadastrado</li>
+              <li>Item de desejo sugerido no pedido</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 PROSPECÇÃO -->
+  <section class="slide verde">
+    <div class="inner">
+      <p class="eyebrow">05 · Prospecção</p>
+      <h2>Como chegar na escola.</h2>
+      <div class="dual">
+        <div class="lado">
+          <div class="t">Prospecção<br>fria</div>
+        </div>
+        <div class="versus">X</div>
+        <div class="lado certo">
+          <div class="t">Prospecção<br>quente</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 MAPA DE INDICAÇÕES -->
+  <section class="slide">
+    <div class="inner">
+      <p class="eyebrow">06 · Prospecção</p>
+      <h2>Mapa de indicações.</h2>
+      <div class="chips">
+        <div class="chip"><span class="n">01</span><h3>Família</h3></div>
+        <div class="chip"><span class="n">02</span><h3>Amigos e vizinhos</h3></div>
+        <div class="chip rosa-bg"><span class="n">03</span><h3>Seus clientes</h3><p class="leg">Já estão na sua lista.</p></div>
+        <div class="chip"><span class="n">04</span><h3>Sua equipe</h3></div>
+        <div class="chip"><span class="n">05</span><h3>Lojistas vizinhos</h3></div>
+        <div class="chip"><span class="n">06</span><h3>Contador, dentista, corretor</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 SCRIPTS -->
+  <section class="slide creme">
+    <div class="inner">
+      <p class="eyebrow">07 · Abordagem</p>
+      <h2>Scripts de abordagem.</h2>
+      <div class="cols">
+        <div class="col">
+          <div class="rot">01 · Pro seu conhecido</div>
+          <div class="balao">
+            <p>Oi Carla, preciso de uma ajuda rapidinho.</p>
+            <p>A Magnólia vai fornecer a lista de material completa em 2027 e eu tô escolhendo as escolas daqui. A Manu estuda no Vértice, né?</p>
+            <p>Você me apresenta pra alguém da direção? A escola não paga nada, só passa a indicar a gente também.</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="rot">02 · Pra escola</div>
+          <div class="balao">
+            <p>Oi Fernanda, a Carla me passou seu contato.</p>
+            <p>Sou o Rodrigo, da Magnólia do Shopping Pátio. Em 2027 a gente passa a fornecer a lista completa, com compra online e kit etiquetado com o nome do aluno.</p>
+            <p>Consigo 20 minutos com você? Terça de manhã ou quinta à tarde?</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 A VISITA -->
+  <section class="slide">
+    <div class="inner">
+      <p class="eyebrow">08 · Reunião</p>
+      <h2 class="sem-gap">A visita.</h2>
+      <div style="max-width:560px;margin-bottom:22px">
+        <div class="col destaque">
+          <div class="rot">Leve</div>
+          <ul class="top">
+            <li>Kit Magnólia (presente)</li>
+            <li>Apresentação da marca</li>
+            <li>Proposta impressa (se necessário)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="min" style="grid-template-columns:repeat(4,1fr)">
+        <div><div class="t">06 min</div><div class="a">Quem somos</div></div>
+        <div><div class="t">07 min</div><div class="a">Perguntar</div></div>
+        <div><div class="t">04 min</div><div class="a">Propor</div></div>
+        <div><div class="t">03 min</div><div class="a">Marcar a data</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 SPIN -->
+  <section class="slide creme">
+    <div class="inner">
+      <p class="eyebrow">09 · Reunião</p>
+      <h2 class="sem-gap">As perguntas da reunião.</h2>
+      <p class="sub">Método SPIN</p>
+      <div class="chips c2">
+        <div class="chip">
+          <div class="letra">S<small>Situação</small></div>
+          <ul class="perg" style="margin-top:12px">
+            <li>Como funciona a lista de material hoje?</li>
+            <li>Quem monta e quando fecha?</li>
+            <li>Quais papelarias vocês indicam?</li>
+          </ul>
+        </div>
+        <div class="chip">
+          <div class="letra">P<small>Problema</small></div>
+          <ul class="perg" style="margin-top:12px">
+            <li>Do que os pais mais reclamam na matrícula?</li>
+            <li>Acontece de aluno chegar sem o material?</li>
+            <li>Vocês têm retrabalho com item errado?</li>
+          </ul>
+        </div>
+        <div class="chip">
+          <div class="letra">I<small>Implicação</small></div>
+          <ul class="perg" style="margin-top:12px">
+            <li>Quem resolve quando falta material em sala?</li>
+            <li>Quanto tempo a coordenação gasta com isso?</li>
+            <li>Isso atrapalha o início das aulas?</li>
+          </ul>
+        </div>
+        <div class="chip rosa-bg">
+          <div class="letra">N<small>Necessidade</small></div>
+          <ul class="perg" style="margin-top:12px">
+            <li>Se a família comprasse tudo online e recebesse o kit conferido, ajudaria vocês?</li>
+            <li>O kit etiquetado com o nome do aluno resolveria o material perdido?</li>
+            <li>O que precisa acontecer pra gente entrar na lista de indicação?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 CRONOGRAMA -->
+  <section class="slide verde">
+    <div class="inner">
+      <p class="eyebrow">10 · Execução</p>
+      <h2>Cronograma.</h2>
+      <div class="tml">
+        <div class="tl on"><div class="tl-m">Agosto</div><div class="tl-b"></div><h3>Mapear e agendar</h3></div>
+        <div class="tl"><div class="tl-m">Setembro</div><div class="tl-b"></div><h3>Visitar e negociar</h3></div>
+        <div class="tl"><div class="tl-m">Outubro</div><div class="tl-b"></div><h3>Homologar e comprar</h3></div>
+        <div class="tl"><div class="tl-m">Nov a Jan</div><div class="tl-b"></div><h3>Vender</h3></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<nav id="nav">
+  <div id="marca">Magnólia<span>.</span></div>
+  <div class="nav-d">
+    <div id="pts"></div>
+    <span id="cont">01 / 11</span>
+    <button class="btn" id="ant" aria-label="Slide anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <button class="btn" id="prox" aria-label="Próximo slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+  </div>
+</nav>
+
+<script>
+(function(){
+  var deck=document.getElementById('deck'),slides=deck.querySelectorAll('.slide');
+  var total=slides.length,atual=0;
+  var pts=document.getElementById('pts'),cont=document.getElementById('cont');
+  var ant=document.getElementById('ant'),prox=document.getElementById('prox'),barra=document.getElementById('barra');
+  for(var i=0;i<total;i++){var b=document.createElement('button');b.className='pt';b.setAttribute('aria-label','Slide '+(i+1));b.dataset.i=i;pts.appendChild(b);}
+  var lista=pts.querySelectorAll('.pt');
+  function pad(n){return n<10?'0'+n:''+n;}
+  function render(){
+    deck.style.transform='translateX(-'+(atual*100)+'vw)';
+    cont.textContent=pad(atual+1)+' / '+pad(total);
+    barra.style.width=(((atual+1)/total)*100)+'%';
+    ant.disabled=atual===0;prox.disabled=atual===total-1;
+    for(var i=0;i<lista.length;i++){lista[i].classList.toggle('on',i===atual);}
+    slides[atual].scrollTop=0;
+  }
+  function ir(n){if(n<0||n>total-1)return;atual=n;render();}
+  ant.addEventListener('click',function(){ir(atual-1);});
+  prox.addEventListener('click',function(){ir(atual+1);});
+  pts.addEventListener('click',function(e){var a=e.target.closest('.pt');if(a)ir(parseInt(a.dataset.i,10));});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();ir(atual+1);}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();ir(atual-1);}
+    if(e.key==='Home'){e.preventDefault();ir(0);}
+    if(e.key==='End'){e.preventDefault();ir(total-1);}
+  });
+  var x0=null,y0=null;
+  deck.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+  deck.addEventListener('touchend',function(e){
+    if(x0===null)return;
+    var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6){ir(dx<0?atual+1:atual-1);}
+    x0=null;y0=null;
+  },{passive:true});
+  render();
+})();
+</script>
+</body>
+</html>
